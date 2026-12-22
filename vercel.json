@@ -1,33 +1,25 @@
 {
-  "$schema": "https://openapi.vercel.sh/vercel.json",
-  "framework": null,
-  "buildCommand": "mkdir -p public/src/assets/images && cp -r src/assets/images/. public/src/assets/images/",
-  "regions": ["sin1"],
-  "outputDirectory": "public",
-  "functions": {
-    "api/index.js": {
-      "includeFiles": "server/**"
-    }
-  },
-  "redirects": [
+  "builds": [
     {
-      "source": "/admin",
-      "destination": "/admin/dashboard.html",
-      "permanent": false
+      "src": "package.json",
+      "use": "@vercel/node",
+      "config": {
+        "includeFiles": ["src/**/*", "public/**/*", "server/**/*"]
+      }
     }
   ],
-  "rewrites": [
+  "routes": [
     {
-      "source": "/api/(.*)",
-      "destination": "/api/index.js"
+      "src": "/api/(.*)",
+      "dest": "/server.js"
     },
     {
-      "source": "/sitemap.xml",
-      "destination": "/api/index.js"
+      "src": "/static/(.*)",
+      "dest": "/public/$1"
     },
     {
-      "source": "/healthz",
-      "destination": "/api/index.js"
+      "src": "/(.*)",
+      "dest": "/index.html"
     }
   ]
 }
