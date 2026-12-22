@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sign Up – Ammachi Kolukattai</title>
+  <meta name="description" content="Create an Ammachi Kolukattai account to save delivery addresses, sync your cart, and view order history." />
+  <meta name="robots" content="noindex, follow" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=IBM+Plex+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/main.css" />
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+  <div id="site-header-mount"></div>
+
+  <main id="main-content" class="section">
+    <div class="container">
+      <div class="auth-wrap panel">
+        <div class="panel-head">
+          <p class="kicker">Join our table</p>
+          <h1 style="font-size:2.1rem;">Create an account</h1>
+          <p style="color:var(--ink-muted);margin-top:6px;">Save multiple addresses and track every fresh morning delivery.</p>
+        </div>
+
+        <div id="auth-error" aria-live="polite" style="margin-bottom:14px;"></div>
+
+        <form id="signup-form" class="form-grid">
+          <div class="field">
+            <label for="signup-name">Full name *</label>
+            <input type="text" id="signup-name" class="input" required autocomplete="name" />
+          </div>
+          <div class="field">
+            <label for="signup-phone">Phone number *</label>
+            <input type="tel" id="signup-phone" class="input" required autocomplete="tel" placeholder="10-digit mobile number" />
+          </div>
+          <div class="field">
+            <label for="signup-email">Email (optional)</label>
+            <input type="email" id="signup-email" class="input" autocomplete="email" />
+          </div>
+          <div class="field">
+            <label for="signup-password">Password (min 6 characters) *</label>
+            <input type="password" id="signup-password" class="input" minlength="6" required autocomplete="new-password" />
+          </div>
+          <button type="submit" class="btn btn-primary btn-full">Sign up</button>
+        </form>
+
+        <p style="margin-top:16px;font-size:0.9rem;color:var(--ink-muted);text-align:center;">
+          Already have an account? <a href="/login.html" style="color:var(--maroon);font-weight:600;">Login</a>
+        </p>
+      </div>
+    </div>
+  </main>
+
+  <div id="site-footer-mount"></div>
+  <script type="module" src="/js/auth.js"></script>
+</body>
+</html>

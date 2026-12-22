@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Checkout – Ammachi Kolukattai</title>
+  <meta name="description" content="Complete your order as a guest or logged-in customer with distance-based delivery pricing from Ammachi Kolukattai, Madurai." />
+  <meta name="robots" content="noindex, follow" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=IBM+Plex+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/main.css" />
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+  <div id="site-header-mount"></div>
+
+  <main id="main-content" class="section">
+    <div class="container">
+      <div class="section-head">
+        <p class="kicker">Delivery & payment</p>
+        <h1>Checkout</h1>
+        <p>Order smoothly as a guest or sign in to use your saved addresses.</p>
+      </div>
+
+      <div id="checkout-min-alert" style="margin-bottom:20px;"></div>
+      <div id="checkout-error" style="margin-bottom:16px;" aria-live="polite"></div>
+
+      <form id="checkout-form" class="split-layout">
+        <div style="display:flex;flex-direction:column;gap:20px;">
+          <section class="panel">
+            <div class="panel-head"><h2>Contact details</h2></div>
+            <div class="form-grid form-grid-2">
+              <div class="field">
+                <label for="customer_name">Full name *</label>
+                <input type="text" id="customer_name" class="input" required autocomplete="name" placeholder="e.g., Lakshmi Narayanan" />
+              </div>
+              <div class="field">
+                <label for="customer_phone">Phone number *</label>
+                <input type="tel" id="customer_phone" class="input" required autocomplete="tel" placeholder="10-digit mobile number" />
+              </div>
+              <div class="field" style="grid-column:1/-1;">
+                <label for="customer_email">Email (optional)</label>
+                <input type="email" id="customer_email" class="input" autocomplete="email" placeholder="For order receipt updates" />
+              </div>
+            </div>
+          </section>
+
+          <section class="panel">
+            <div class="panel-head"><h2>Delivery address</h2></div>
+            <div id="saved-addresses-section" hidden style="margin-bottom:16px;">
+              <div class="field">
+                <label for="saved-address-select">Use a saved address</label>
+                <select id="saved-address-select" class="select"></select>
+              </div>
+            </div>
+            <div class="form-grid form-grid-2">
+              <div class="field" style="grid-column:1/-1;">
+                <label for="delivery_address">Street address & area *</label>
+                <textarea id="delivery_address" class="textarea" required placeholder="House no, street, area (e.g., Anna Nagar, KK Nagar, Tallakulam, West Masi Street)"></textarea>
+              </div>
+              <div class="field">
+                <label for="delivery_landmark">Landmark</label>
+                <input type="text" id="delivery_landmark" class="input" placeholder="Near temple, park, or shop" />
+              </div>
+              <div class="field">
+                <label for="delivery_pincode">Pincode *</label>
+                <input type="text" id="delivery_pincode" class="input" required inputmode="numeric" maxlength="6" placeholder="625020" />
+              </div>
+
+              <div style="grid-column:1/-1;display:flex;flex-wrap:wrap;gap:10px;align-items:center;">
+                <button type="button" class="btn btn-primary btn-sm" id="use-gps-btn">Use my current location</button>
+                <span style="font-size:0.8125rem;color:var(--ink-soft);">Or tap anywhere on the map below to drop your delivery pin.</span>
+              </div>
+
+              <div style="grid-column:1/-1;">
+                <div class="map-picker-box">
+                  <div id="checkout-map-mount"></div>
+                  <div class="map-picker-bar">
+                    <span id="checkout-map-coords">Pin not placed yet — tap the map or use GPS</span>
+                    <a id="open-gmaps-link" href="#" target="_blank" rel="noopener noreferrer" hidden style="color:var(--maroon);font-weight:600;text-decoration:underline;">Open in Google Maps</a>
+                  </div>
+                </div>
+              </div>
+
+              <div id="distance-quote-status" style="grid-column:1/-1;" aria-live="polite"></div>
+              <div class="field" style="grid-column:1/-1;">
+                <label for="order_notes">Delivery notes (optional)</label>
+                <input type="text" id="order_notes" class="input" placeholder="Chutney preference, call on arrival, etc." />
+              </div>
+            </div>
+
+            <label class="checkbox-row" id="save-address-row" style="display:none;margin-top:8px;">
+              <input type="checkbox" id="save_address" />
+              <span>Save this address to my account</span>
+            </label>
+          </section>
+
+          <section class="panel" id="guest-account-section">
+            <label class="checkbox-row">
+              <input type="checkbox" id="create_account" />
+              <span><strong>Create an account to save your details</strong> for faster future orders</span>
+            </label>
+            <div id="guest-password-wrap" hidden style="margin-top:12px;">
+              <div class="field">
+                <label for="account_password">Choose a password (min 6 characters)</label>
+                <input type="password" id="account_password" class="input" minlength="6" autocomplete="new-password" />
+              </div>
+            </div>
+          </section>
+
+          <section class="panel">
+            <div class="panel-head"><h2>Payment method</h2></div>
+            <label class="checkbox-row">
+              <input type="radio" name="payment_method" value="COD" checked />
+              <span><strong>Cash on Delivery</strong> (Default — pay when your food arrives)</span>
+            </label>
+            <label class="checkbox-row">
+              <input type="radio" name="payment_method" value="UPI_PLACEHOLDER" />
+              <span><strong>UPI / Online Payment</strong> (Integration placeholder)</span>
+            </label>
+            <div id="upi-note" hidden class="alert alert-info" style="margin-top:10px;">
+              Online payment gateway integration point: your order will be recorded as pending UPI confirmation and you can pay on delivery if preferred.
+            </div>
+          </section>
+        </div>
+
+        <aside class="panel split-sticky">
+          <div class="panel-head"><h2>Order summary</h2></div>
+          <div id="checkout-summary"></div>
+          <button type="submit" id="place-order-btn" class="btn btn-primary btn-full" style="margin-top:20px;">Place order</button>
+        </aside>
+      </form>
+    </div>
+  </main>
+
+  <div id="site-footer-mount"></div>
+  <script type="module" src="/js/checkout.js"></script>
+</body>
+</html>

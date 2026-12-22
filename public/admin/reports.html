@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Reports – Ammachi Admin</title>
+  <meta name="robots" content="noindex, nofollow" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=IBM+Plex+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/admin.css" />
+</head>
+<body class="admin-body">
+  <div id="admin-shell-mount"></div>
+  <div id="admin-page-content" hidden>
+    <div class="page-actions-row">
+      <h1>Reports & revenue</h1>
+      <a href="/api/admin/reports/export.csv" id="export-csv-btn" class="btn-admin btn-admin-primary">Export CSV</a>
+    </div>
+
+    <section class="admin-card">
+      <form id="report-filter-form" style="display:flex;flex-wrap:wrap;gap:12px;align-items:end;">
+        <div class="admin-field">
+          <label for="rep-from">From date</label>
+          <input type="date" id="rep-from" class="admin-input" />
+        </div>
+        <div class="admin-field">
+          <label for="rep-to">To date</label>
+          <input type="date" id="rep-to" class="admin-input" />
+        </div>
+        <button type="submit" class="btn-admin btn-admin-primary">Apply filter</button>
+      </form>
+    </section>
+
+    <div class="kpi-grid">
+      <div class="kpi-card"><div class="kpi-label">Orders</div><div class="kpi-value" id="rep-orders">—</div></div>
+      <div class="kpi-card"><div class="kpi-label">Gross revenue</div><div class="kpi-value" id="rep-revenue">—</div></div>
+      <div class="kpi-card"><div class="kpi-label">Average order value</div><div class="kpi-value" id="rep-aov">—</div></div>
+      <div class="kpi-card"><div class="kpi-label">Delivery fees collected</div><div class="kpi-value" id="rep-delivery">—</div></div>
+    </div>
+
+    <section class="admin-card">
+      <h2>Product sales breakdown</h2>
+      <div class="table-scroll">
+        <table class="data-table">
+          <thead><tr><th>Item</th><th>Type</th><th class="num">Units sold</th><th class="num">Revenue</th></tr></thead>
+          <tbody id="product-sales-body"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="admin-card">
+      <h2>Orders in range</h2>
+      <div class="table-scroll">
+        <table class="data-table">
+          <thead><tr><th>Order ID</th><th>Date</th><th>Customer</th><th>Status</th><th class="num">Delivery fee</th><th class="num">Total</th></tr></thead>
+          <tbody id="report-orders-body"></tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+  <script type="module" src="/js/admin/reports.js"></script>
+</body>
+</html>

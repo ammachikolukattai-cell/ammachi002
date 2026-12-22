@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard – Ammachi Admin</title>
+  <meta name="robots" content="noindex, nofollow" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=IBM+Plex+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/admin.css" />
+</head>
+<body class="admin-body">
+  <div id="admin-shell-mount"></div>
+  <div id="admin-page-content" hidden>
+    <div class="page-actions-row">
+      <h1>Dashboard overview</h1>
+      <a href="/admin/orders.html" class="btn-admin btn-admin-primary">Manage orders</a>
+    </div>
+
+    <div class="kpi-grid">
+      <div class="kpi-card">
+        <div class="kpi-label">Today's orders</div>
+        <div class="kpi-value" id="kpi-today-orders">—</div>
+        <div class="kpi-sub">Placed since midnight</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Today's revenue</div>
+        <div class="kpi-value" id="kpi-today-revenue">—</div>
+        <div class="kpi-sub" id="kpi-total-revenue">—</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Pending orders</div>
+        <div class="kpi-value" id="kpi-pending">—</div>
+        <div class="kpi-sub">Placed, preparing, or out</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Low-stock alerts</div>
+        <div class="kpi-value" id="kpi-low-stock">—</div>
+        <div class="kpi-sub">At or below threshold</div>
+      </div>
+    </div>
+
+    <div class="charts-grid">
+      <section class="admin-card">
+        <h2>7-day revenue trend</h2>
+        <div id="revenue-chart"></div>
+      </section>
+      <section class="admin-card">
+        <h2>Order status distribution</h2>
+        <div id="status-breakdown"></div>
+      </section>
+    </div>
+
+    <section class="admin-card">
+      <h2>Low-stock alerts</h2>
+      <div class="table-scroll">
+        <table class="data-table">
+          <thead><tr><th>Product</th><th>Category</th><th class="num">Stock</th><th class="num">Threshold</th><th>Action</th></tr></thead>
+          <tbody id="low-stock-body"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="admin-card">
+      <h2>Recent orders</h2>
+      <div class="table-scroll">
+        <table class="data-table">
+          <thead><tr><th>Order ID</th><th>Customer</th><th>Placed</th><th>Status</th><th class="num">Total</th></tr></thead>
+          <tbody id="recent-orders-body"></tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+  <script type="module" src="/js/admin/dashboard.js"></script>
+</body>
+</html>

@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Orders – Ammachi Admin</title>
+  <meta name="robots" content="noindex, nofollow" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=IBM+Plex+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/admin.css" />
+</head>
+<body class="admin-body">
+  <div id="admin-shell-mount"></div>
+  <div id="admin-page-content" hidden>
+    <div class="page-actions-row">
+      <h1>Orders</h1>
+      <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;">
+        <label for="order-status-filter" style="font-size:0.85rem;font-weight:600;">Status:</label>
+        <select id="order-status-filter" class="admin-select" style="width:auto;min-width:170px;">
+          <option value="all">All statuses</option>
+          <option value="Placed">Placed</option>
+          <option value="Preparing">Preparing</option>
+          <option value="Out for Delivery">Out for Delivery</option>
+          <option value="Delivered">Delivered</option>
+          <option value="Cancelled">Cancelled</option>
+        </select>
+        <button type="button" class="btn-admin btn-admin-sm" id="refresh-orders-btn">Refresh</button>
+      </div>
+    </div>
+
+    <section class="admin-card">
+      <div class="table-scroll">
+        <table class="data-table">
+          <thead><tr><th>Order ID</th><th>Customer</th><th>Date</th><th>Delivery</th><th>Status</th><th class="num">Total</th><th>Action</th></tr></thead>
+          <tbody id="orders-tbody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <div class="modal-backdrop" id="order-modal" role="dialog" aria-modal="true" aria-labelledby="modal-order-title">
+      <div class="modal-panel">
+        <div class="modal-head">
+          <h2 id="modal-order-title">Order details</h2>
+          <button type="button" class="btn-admin btn-admin-sm" data-close-modal aria-label="Close modal">Close</button>
+        </div>
+        <div class="modal-body">
+          <div id="modal-order-details"></div>
+          <form id="update-order-status-form" class="admin-form-grid" style="margin-top:18px;padding-top:16px;border-top:1px solid var(--admin-border);">
+            <div class="admin-field">
+              <label for="modal-order-status">Update status</label>
+              <select id="modal-order-status" class="admin-select">
+                <option value="Placed">Placed</option>
+                <option value="Preparing">Preparing</option>
+                <option value="Out for Delivery">Out for Delivery</option>
+                <option value="Delivered">Delivered</option>
+                <option value="Cancelled">Cancelled</option>
+              </select>
+            </div>
+            <div class="admin-field">
+              <label for="modal-order-note">Status note (optional)</label>
+              <input type="text" id="modal-order-note" class="admin-input" placeholder="e.g., Dispatched with rider" />
+            </div>
+            <button type="submit" class="btn-admin btn-admin-primary">Save status update</button>
+          </form>
+
+          <form id="update-order-tracking-form" class="admin-form-grid admin-form-grid-2" style="margin-top:18px;padding-top:16px;border-top:1px solid var(--admin-border);">
+            <div style="grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+              <strong>Live delivery rider tracking</strong>
+              <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                <button type="button" class="btn-admin btn-admin-sm" id="preset-rider-mid">Midway to customer</button>
+                <button type="button" class="btn-admin btn-admin-sm" id="preset-rider-dest">At customer pin</button>
+              </div>
+            </div>
+            <div class="admin-field">
+              <label for="track-driver-name">Rider name</label>
+              <input type="text" id="track-driver-name" class="admin-input" placeholder="e.g., Murugan S" />
+            </div>
+            <div class="admin-field">
+              <label for="track-driver-phone">Rider phone</label>
+              <input type="text" id="track-driver-phone" class="admin-input" placeholder="+91 98421..." />
+            </div>
+            <div class="admin-field">
+              <label for="track-rider-lat">Rider latitude</label>
+              <input type="number" step="0.00001" id="track-rider-lat" class="admin-input" placeholder="9.93500" />
+            </div>
+            <div class="admin-field">
+              <label for="track-rider-lng">Rider longitude</label>
+              <input type="number" step="0.00001" id="track-rider-lng" class="admin-input" placeholder="78.13800" />
+            </div>
+            <div class="admin-field" style="grid-column:1/-1;">
+              <label for="track-eta">Estimated arrival (minutes)</label>
+              <input type="number" min="1" max="240" id="track-eta" class="admin-input" placeholder="20" />
+            </div>
+            <div style="grid-column:1/-1;">
+              <button type="submit" class="btn-admin btn-admin-primary">Save live tracking</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script type="module" src="/js/admin/orders.js"></script>
+</body>
+</html>

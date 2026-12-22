@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cart – Ammachi Kolukattai</title>
+  <meta name="description" content="Review your selected dishes, apply offer codes, and check minimum order value before checkout at Ammachi Kolukattai." />
+  <meta name="robots" content="noindex, follow" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=IBM+Plex+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/main.css" />
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+  <div id="site-header-mount"></div>
+
+  <main id="main-content" class="section">
+    <div class="container">
+      <div class="section-head">
+        <p class="kicker">Order review</p>
+        <h1>Your Cart</h1>
+      </div>
+
+      <div id="min-order-alert" style="margin-bottom:20px;"></div>
+
+      <div class="split-layout">
+        <section class="panel" aria-label="Cart items">
+          <div class="panel-head"><h2>Selected dishes</h2></div>
+          <div id="cart-items-mount"></div>
+        </section>
+
+        <aside class="split-sticky" style="display:flex;flex-direction:column;gap:20px;">
+          <div class="panel">
+            <div class="panel-head"><h2>Order summary</h2></div>
+            <div id="cart-summary-mount"></div>
+            <div style="margin-top:18px;display:flex;flex-direction:column;gap:10px;">
+              <a href="/checkout.html" id="proceed-checkout-btn" class="btn btn-primary btn-full">Proceed to checkout</a>
+              <a href="/menu.html" class="btn btn-ghost btn-full">Continue browsing menu</a>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </main>
+
+  <div id="site-footer-mount"></div>
+  <script type="module" src="/js/cart.js"></script>
+</body>
+</html>

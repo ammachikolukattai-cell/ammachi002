@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>About Us – Ammachi Kolukattai | Madurai Heritage Kitchen</title>
+  <meta name="description" content="Learn the story behind Ammachi Kolukattai in Madurai — heirloom recipes, palm jaggery, brass steamers, and daily fresh batches." />
+  <meta property="og:title" content="About Us – Ammachi Kolukattai" />
+  <meta property="og:description" content="Three generations of South Indian kitchen craft delivered warm from Madurai." />
+  <meta property="og:type" content="website" />
+  <link rel="canonical" href="/about.html" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=IBM+Plex+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/main.css" />
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+  <div id="site-header-mount"></div>
+
+  <main id="main-content">
+    <section class="section">
+      <div class="container">
+        <div class="story-split">
+          <div style="display:flex;flex-direction:column;gap:16px;">
+            <p class="kicker">Our heritage</p>
+            <h1>Rooted in Madurai, steamed with patience.</h1>
+            <p style="color:var(--ink-muted);">Ammachi Kolukattai began in a sunlit West Masi Street courtyard where our grandmother woke before first light to soak raw rice, scrape fresh coconut, and melt dark Udangudi karupatti over a steady flame.</p>
+            <p style="color:var(--ink-muted);">Today our kitchen keeps every detail intact: hand-pleated dough, traditional brass steamers lined with trimmed banana leaves, and small batches prepared across morning and evening hours so every delivery arrives soft and fragrant.</p>
+            <div class="hero-actions">
+              <a href="/menu.html" class="btn btn-primary">Order fresh today</a>
+              <a href="/offers.html" class="btn btn-secondary">View combos</a>
+            </div>
+          </div>
+          <div class="story-media">
+            <img
+              src="/src/assets/images/about_kitchen_craft_1797866075782.jpg"
+              alt="Shaping rice-flour kolukattai dough beside brass steamers in Madurai"
+              width="800"
+              height="600"
+              referrerpolicy="no-referrer"
+            />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt">
+      <div class="container">
+        <div class="section-head">
+          <p class="kicker">Visit & delivery details</p>
+          <h2>Kitchen standards & location</h2>
+        </div>
+        <div class="products-grid">
+          <div class="panel">
+            <h3>Kitchen Address</h3>
+            <p id="about-address" style="color:var(--ink-muted);margin-top:8px;">42 West Masi Street, Near Meenakshi Amman Temple, Madurai, Tamil Nadu 625001</p>
+            <p class="mono" id="about-coords" style="font-size:0.85rem;color:var(--brass);margin-top:10px;">9°56'49.8"N 78°07'46.4"E</p>
+          </div>
+          <div class="panel">
+            <h3>Hours & Contact</h3>
+            <p id="about-hours" style="color:var(--ink-muted);margin-top:8px;">Daily, 7:00 AM – 8:30 PM</p>
+            <p id="about-contact" style="color:var(--ink-muted);margin-top:8px;">+91 98421 44510 · hello@ammachikolukattai.in</p>
+          </div>
+          <div class="panel">
+            <h3>Honest Delivery Pricing</h3>
+            <p id="about-delivery" style="color:var(--ink-muted);margin-top:8px;">Minimum order ₹200. Direct delivery calculated at ₹12 per km from our kitchen using your delivery address, rounded up to the next kilometre.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer-mount"></div>
+  <script type="module">
+    import { initSiteChrome } from '/js/header.js';
+    initSiteChrome().then(({ settings }) => {
+      document.getElementById('about-address').textContent = settings.shop_address;
+      document.getElementById('about-coords').textContent = settings.shop_coordinates_label;
+      document.getElementById('about-hours').textContent = settings.opening_hours;
+      document.getElementById('about-contact').textContent = `${settings.contact_phone} · ${settings.contact_email}`;
+      document.getElementById('about-delivery').textContent =
+        `Minimum order ₹${settings.min_order_amount}. Direct delivery calculated at ₹${settings.delivery_rate_per_km} per km from our kitchen, rounded up to the next kilometre.`;
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Track Your Order – Ammachi Kolukattai</title>
+  <meta name="description" content="Track your Ammachi Kolukattai delivery live from our Madurai kitchen to your doorstep with real-time rider status, ETA, and route map." />
+  <meta property="og:title" content="Track Your Order – Ammachi Kolukattai" />
+  <meta property="og:description" content="Check live order status, rider details, ETA, and delivery route from Ammachi Kolukattai." />
+  <meta property="og:type" content="website" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=IBM+Plex+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/main.css" />
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+  <div id="site-header-mount"></div>
+
+  <main id="main-content" class="section">
+    <div class="container">
+      <div class="section-head">
+        <p class="kicker">Live delivery tracking</p>
+        <h1>Track your order</h1>
+        <p>Enter your Order ID to follow your freshly steamed kolukattai from our kitchen to your doorstep. Add your phone number to unlock full delivery address and rider contact details.</p>
+      </div>
+
+      <section class="panel" style="margin-bottom:28px;">
+        <form id="track-form" class="form-grid form-grid-2" style="align-items:end;">
+          <div class="field">
+            <label for="track-order-code">Order ID *</label>
+            <input type="text" id="track-order-code" class="input mono" required placeholder="AMK-20261221-1001" autocomplete="off" />
+          </div>
+          <div class="field">
+            <label for="track-phone">Phone number (optional)</label>
+            <input type="tel" id="track-phone" class="input" placeholder="Last 6+ digits to verify & view full details" autocomplete="tel" />
+          </div>
+          <div style="grid-column:1/-1;display:flex;flex-wrap:wrap;gap:10px;align-items:center;">
+            <button type="submit" class="btn btn-primary" id="track-submit-btn">Track order</button>
+            <button type="button" class="btn btn-secondary" id="track-refresh-btn" hidden>Refresh status</button>
+            <span id="track-poll-note" style="font-size:0.8125rem;color:var(--ink-soft);" aria-live="polite"></span>
+          </div>
+        </form>
+      </section>
+
+      <div id="track-error" aria-live="polite" style="margin-bottom:20px;"></div>
+      <div id="track-result-mount"></div>
+    </div>
+  </main>
+
+  <div id="site-footer-mount"></div>
+  <script type="module" src="/js/track.js"></script>
+</body>
+</html>

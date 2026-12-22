@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Account – Ammachi Kolukattai</title>
+  <meta name="description" content="Manage your profile details, saved delivery addresses, and past orders at Ammachi Kolukattai." />
+  <meta name="robots" content="noindex, follow" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=IBM+Plex+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/main.css" />
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+  <div id="site-header-mount"></div>
+
+  <main id="main-content" class="section">
+    <div class="container">
+      <div class="section-head">
+        <p class="kicker">Customer portal</p>
+        <h1>My Account</h1>
+      </div>
+
+      <div class="split-layout">
+        <div style="display:flex;flex-direction:column;gap:24px;">
+          <section class="panel">
+            <div class="panel-head"><h2>Profile details</h2></div>
+            <form id="profile-form" class="form-grid form-grid-2">
+              <div class="field">
+                <label for="prof-name">Full name</label>
+                <input type="text" id="prof-name" class="input" required />
+              </div>
+              <div class="field">
+                <label for="prof-phone">Phone number</label>
+                <input type="tel" id="prof-phone" class="input" required />
+              </div>
+              <div class="field" style="grid-column:1/-1;">
+                <label for="prof-email">Email</label>
+                <input type="email" id="prof-email" class="input" />
+              </div>
+              <div style="grid-column:1/-1;">
+                <button type="submit" class="btn btn-primary">Save profile</button>
+              </div>
+            </form>
+          </section>
+
+          <section class="panel">
+            <div class="panel-head"><h2>Saved addresses</h2></div>
+            <div id="addresses-list" style="margin-bottom:20px;"></div>
+            <h3 style="font-size:1.25rem;margin-bottom:12px;">Add new address</h3>
+            <form id="address-form" class="form-grid form-grid-2">
+              <div class="field">
+                <label for="addr-label">Label</label>
+                <input type="text" id="addr-label" class="input" placeholder="Home, Office" />
+              </div>
+              <div class="field">
+                <label for="addr-pincode">Pincode</label>
+                <input type="text" id="addr-pincode" class="input" required maxlength="6" placeholder="625020" />
+              </div>
+              <div class="field" style="grid-column:1/-1;">
+                <label for="addr-line">Street address & area</label>
+                <input type="text" id="addr-line" class="input" required placeholder="House no, street, neighborhood" />
+              </div>
+              <div class="field" style="grid-column:1/-1;">
+                <label for="addr-landmark">Landmark</label>
+                <input type="text" id="addr-landmark" class="input" />
+              </div>
+              <div style="grid-column:1/-1;display:flex;flex-wrap:wrap;gap:10px;align-items:center;">
+                <button type="button" class="btn btn-secondary btn-sm" id="addr-gps-btn">Use my current location</button>
+                <span id="addr-gps-status" style="font-size:0.8125rem;color:var(--ink-soft);" aria-live="polite">Optional: pin exact GPS coordinates for faster delivery fee calculation.</span>
+              </div>
+              <div class="field">
+                <label for="addr-lat">Latitude (optional)</label>
+                <input type="number" step="0.00001" id="addr-lat" class="input mono" placeholder="9.92120" />
+              </div>
+              <div class="field">
+                <label for="addr-lng">Longitude (optional)</label>
+                <input type="number" step="0.00001" id="addr-lng" class="input mono" placeholder="78.14850" />
+              </div>
+              <label class="checkbox-row" style="grid-column:1/-1;">
+                <input type="checkbox" id="addr-default" />
+                <span>Set as default address</span>
+              </label>
+              <div style="grid-column:1/-1;">
+                <button type="submit" class="btn btn-primary">Save address</button>
+              </div>
+            </form>
+          </section>
+        </div>
+
+        <aside class="panel" id="orders">
+          <div class="panel-head"><h2>Order history</h2></div>
+          <div id="orders-list"></div>
+        </aside>
+      </div>
+    </div>
+  </main>
+
+  <div id="site-footer-mount"></div>
+  <script type="module" src="/js/account.js"></script>
+</body>
+</html>

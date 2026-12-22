@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Login – Ammachi Kolukattai</title>
+  <meta name="description" content="Sign in to your Ammachi Kolukattai account for saved delivery addresses and order history." />
+  <meta name="robots" content="noindex, follow" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=IBM+Plex+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/main.css" />
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+  <div id="site-header-mount"></div>
+
+  <main id="main-content" class="section">
+    <div class="container">
+      <div class="auth-wrap panel">
+        <div class="panel-head">
+          <p class="kicker">Customer account</p>
+          <h1 style="font-size:2.1rem;">Welcome back</h1>
+          <p style="color:var(--ink-muted);margin-top:6px;">Sign in with your phone number or email address.</p>
+        </div>
+
+        <div id="auth-error" aria-live="polite" style="margin-bottom:14px;"></div>
+
+        <form id="login-form" class="form-grid">
+          <div class="field">
+            <label for="login-identifier">Phone number or email</label>
+            <input type="text" id="login-identifier" class="input" required autocomplete="username" />
+          </div>
+          <div class="field">
+            <label for="login-password">Password</label>
+            <input type="password" id="login-password" class="input" required autocomplete="current-password" />
+          </div>
+          <button type="submit" class="btn btn-primary btn-full">Login</button>
+        </form>
+
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-top:16px;font-size:0.9rem;flex-wrap:wrap;gap:8px;">
+          <button type="button" id="forgot-toggle" class="btn btn-ghost btn-sm" style="padding-left:0;">Forgot password?</button>
+          <a href="/signup.html" style="color:var(--maroon);font-weight:600;">Create an account</a>
+        </div>
+
+        <div id="forgot-panel" hidden style="margin-top:20px;padding-top:18px;border-top:1px solid var(--border);">
+          <h2 style="font-size:1.3rem;margin-bottom:8px;">Reset your password</h2>
+          <div id="forgot-msg" style="margin-bottom:10px;"></div>
+          <form id="forgot-request-form" class="form-grid">
+            <div class="field">
+              <label for="forgot-identifier">Registered phone or email</label>
+              <input type="text" id="forgot-identifier" class="input" required />
+            </div>
+            <button type="submit" class="btn btn-secondary btn-full">Send reset code</button>
+          </form>
+
+          <form id="forgot-reset-form" hidden class="form-grid" style="margin-top:14px;">
+            <input type="hidden" id="reset-identifier" />
+            <div class="field">
+              <label for="reset-code">6-digit reset code</label>
+              <input type="text" id="reset-code" class="input mono" required />
+            </div>
+            <div class="field">
+              <label for="reset-new-password">New password (min 6 chars)</label>
+              <input type="password" id="reset-new-password" class="input" minlength="6" required />
+            </div>
+            <button type="submit" class="btn btn-primary btn-full">Update password</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <div id="site-footer-mount"></div>
+  <script type="module" src="/js/auth.js"></script>
+</body>
+</html>

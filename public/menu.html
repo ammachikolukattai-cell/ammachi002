@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Menu – Ammachi Kolukattai | Steamed Kolukattai, Sweets & Snacks</title>
+  <meta name="description" content="Browse the full Ammachi Kolukattai menu: sweet poornam kolukattai, karupatti sweets, crisp kai murukku, and combo boxes freshly made in Madurai." />
+  <meta property="og:title" content="Menu – Ammachi Kolukattai" />
+  <meta property="og:description" content="Filter by category, search traditional dishes, and add fresh batches to your cart." />
+  <meta property="og:type" content="website" />
+  <link rel="canonical" href="/menu.html" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=IBM+Plex+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/main.css" />
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+  <div id="site-header-mount"></div>
+
+  <main id="main-content" class="section">
+    <div class="container">
+      <div class="section-head">
+        <p class="kicker">Handcrafted daily</p>
+        <h1>Our Menu</h1>
+        <p>Steamed to order in Madurai. Use category tabs or search below to find your favourites.</p>
+      </div>
+
+      <div class="filter-bar" role="region" aria-label="Menu filters">
+        <div class="filter-tabs" id="category-tabs"></div>
+        <div class="filter-controls">
+          <div class="field">
+            <label for="menu-search" class="sr-only">Search dishes</label>
+            <input type="search" id="menu-search" class="input" placeholder="Search kolukattai, adhirasam, murukku..." autocomplete="off" />
+          </div>
+          <div class="field">
+            <label for="menu-sort" class="sr-only">Filter</label>
+            <select id="menu-sort" class="select">
+              <option value="default">Filter</option>
+              <option value="price_asc">Price: Low to High</option>
+              <option value="price_desc">Price: High to Low</option>
+              <option value="name_asc">Name: A to Z</option>
+            </select>
+          </div>
+        </div>
+        <p id="menu-count" style="font-size:0.875rem;color:var(--ink-muted);" aria-live="polite"></p>
+      </div>
+
+      <div class="products-grid" id="menu-grid"></div>
+    </div>
+  </main>
+
+  <div id="site-footer-mount"></div>
+  <script type="module" src="/js/menu.js"></script>
+</body>
+</html>

@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Login – Ammachi Kolukattai</title>
+  <meta name="robots" content="noindex, nofollow" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/admin.css" />
+</head>
+<body class="admin-login-page">
+  <div class="admin-login-card">
+    <h1>Ammachi Kolukattai</h1>
+    <p id="admin-login-subtitle" style="color:var(--admin-muted);margin:0 0 20px;">Sign in to manage orders, menu, inventory, and store settings.</p>
+
+    <div id="admin-auth-error" aria-live="polite"></div>
+
+    <form id="admin-login-form" class="admin-form-grid">
+      <div class="admin-field">
+        <label for="login-email">Administrator email</label>
+        <input type="email" id="login-email" class="admin-input" required autocomplete="username" />
+      </div>
+      <div class="admin-field">
+        <label for="login-password">Password</label>
+        <input type="password" id="login-password" class="admin-input" required autocomplete="current-password" />
+      </div>
+      <button type="submit" class="btn-admin btn-admin-primary" style="width:100%;">Sign in</button>
+    </form>
+
+    <form id="admin-setup-form" hidden class="admin-form-grid">
+      <div class="admin-field">
+        <label for="setup-name">Admin name</label>
+        <input type="text" id="setup-name" class="admin-input" value="Store Administrator" required />
+      </div>
+      <div class="admin-field">
+        <label for="setup-email">Admin email</label>
+        <input type="email" id="setup-email" class="admin-input" required />
+      </div>
+      <div class="admin-field">
+        <label for="setup-password">Create password (min 8 characters)</label>
+        <input type="password" id="setup-password" class="admin-input" minlength="8" required autocomplete="new-password" />
+      </div>
+      <button type="submit" class="btn-admin btn-admin-primary" style="width:100%;">Create admin account & enter</button>
+    </form>
+
+    <p style="margin:20px 0 0;text-align:center;font-size:0.85rem;">
+      <a href="/index.html" style="color:var(--admin-maroon);font-weight:600;text-decoration:none;">← Back to storefront</a>
+    </p>
+  </div>
+  <script type="module" src="/js/admin/login.js"></script>
+</body>
+</html>

@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Offers – Ammachi Admin</title>
+  <meta name="robots" content="noindex, nofollow" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=IBM+Plex+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/admin.css" />
+</head>
+<body class="admin-body">
+  <div id="admin-shell-mount"></div>
+  <div id="admin-page-content" hidden>
+    <div class="page-actions-row">
+      <h1>Offers & promo codes</h1>
+      <button type="button" class="btn-admin btn-admin-primary" id="add-offer-btn">+ Add offer</button>
+    </div>
+    <section class="admin-card">
+      <div class="table-scroll">
+        <table class="data-table">
+          <thead><tr><th>Code</th><th>Offer</th><th>Value</th><th class="num">Min order</th><th>Validity</th><th>Status</th><th>Actions</th></tr></thead>
+          <tbody id="offers-tbody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <div class="modal-backdrop" id="offer-modal" role="dialog" aria-modal="true" aria-labelledby="offer-modal-title">
+      <div class="modal-panel">
+        <div class="modal-head">
+          <h2 id="offer-modal-title">Add offer</h2>
+          <button type="button" class="btn-admin btn-admin-sm" data-close-modal>Close</button>
+        </div>
+        <div class="modal-body">
+          <form id="offer-form" class="admin-form-grid admin-form-grid-2">
+            <input type="hidden" id="offer-id" />
+            <div class="admin-field">
+              <label for="offer-code">Promo code *</label>
+              <input type="text" id="offer-code" class="admin-input" required style="text-transform:uppercase;" />
+            </div>
+            <div class="admin-field">
+              <label for="offer-title">Title *</label>
+              <input type="text" id="offer-title" class="admin-input" required />
+            </div>
+            <div class="admin-field">
+              <label for="offer-type">Discount type</label>
+              <select id="offer-type" class="admin-select">
+                <option value="percentage">Percentage (%)</option>
+                <option value="flat">Flat amount (₹)</option>
+              </select>
+            </div>
+            <div class="admin-field">
+              <label for="offer-value">Discount value *</label>
+              <input type="number" step="0.01" min="1" id="offer-value" class="admin-input" required />
+            </div>
+            <div class="admin-field">
+              <label for="offer-min">Minimum order (₹)</label>
+              <input type="number" step="0.01" min="0" id="offer-min" class="admin-input" value="200" />
+            </div>
+            <div class="admin-field">
+              <label for="offer-max">Max discount cap (₹)</label>
+              <input type="number" step="0.01" min="0" id="offer-max" class="admin-input" placeholder="Optional" />
+            </div>
+            <div class="admin-field">
+              <label for="offer-from">Valid from</label>
+              <input type="date" id="offer-from" class="admin-input" required />
+            </div>
+            <div class="admin-field">
+              <label for="offer-until">Valid until</label>
+              <input type="date" id="offer-until" class="admin-input" required />
+            </div>
+            <div class="admin-field">
+              <label for="offer-image">Image URL</label>
+              <input type="text" id="offer-image" class="admin-input" />
+            </div>
+            <div class="admin-field">
+              <label for="offer-file">Upload image</label>
+              <input type="file" id="offer-file" accept="image/jpeg,image/png,image/webp" class="admin-input" />
+            </div>
+            <div class="admin-field" style="grid-column:1/-1;">
+              <label for="offer-desc">Description</label>
+              <textarea id="offer-desc" class="admin-textarea"></textarea>
+            </div>
+            <label style="display:flex;align-items:center;gap:6px;grid-column:1/-1;">
+              <input type="checkbox" id="offer-active" checked /> Active
+            </label>
+            <div style="grid-column:1/-1;display:flex;justify-content:flex-end;gap:10px;margin-top:8px;">
+              <button type="button" class="btn-admin" data-close-modal>Cancel</button>
+              <button type="submit" class="btn-admin btn-admin-primary">Save offer</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script type="module" src="/js/admin/offers.js"></script>
+</body>
+</html>

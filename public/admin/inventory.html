@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Inventory – Ammachi Admin</title>
+  <meta name="robots" content="noindex, nofollow" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/admin.css" />
+</head>
+<body class="admin-body">
+  <div id="admin-shell-mount"></div>
+  <div id="admin-page-content" hidden>
+    <div class="page-actions-row">
+      <h1>Inventory & daily stock</h1>
+    </div>
+    <section class="admin-card">
+      <div class="table-scroll">
+        <table class="data-table">
+          <thead><tr><th>Product</th><th>Daily Stock</th><th>Low-Stock Threshold</th><th>Health</th><th>Availability</th><th>Action</th></tr></thead>
+          <tbody id="inventory-tbody"></tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+  <script type="module" src="/js/admin/inventory.js"></script>
+</body>
+</html>

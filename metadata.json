@@ -1,0 +1,6 @@
+{
+  "name": "Ammachi Kolukattai",
+  "description": "Traditional South Indian food delivery storefront and full admin panel for Ammachi Kolukattai, Madurai.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
